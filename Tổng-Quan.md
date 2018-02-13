@@ -1,6 +1,6 @@
-# 1.1. Giới thiệu
+## 1.1. Giới thiệu
 Đây là trang wiki tổng hợp kiến thức để phục vụ cho dự án 3D It!, dự án được viết bằng Python, sử dụng thư viện OpenCV nhằm thực hiện việc dựng ảnh 3D từ ảnh 2D (3D Reconstruction). Hiện tại, trang wiki này sẽ cung cấp cho bạn kiến thức cơ bản về ngôn ngữ lập trình Python, thư viện OpenCV trong 3D Reconstruction. Mọi thành viên trong team có quyền bổ sung những kiến thức còn thiếu vào trang wiki này để cả nhóm cùng tham khảo. Hy vọng đây sẽ là nguồn tham khảo đầy đủ và tin cậy để dự án 3D It! được thành công.
-# 1.2. Hướng dẫn cài đặt môi trường trên window
+## 1.2. Hướng dẫn cài đặt môi trường trên window
 * Bước 1: Tải và cài đặt Python 3 tại [đây](https://www.python.org/downloads/) (nhớ check tùy chọn Add python to environment variables để có thể sử dụng Python ở chế độ cmd)
 * Bước 2: Mở cmd rồi cài đặt numpy
 `python -m pip install numpy`
