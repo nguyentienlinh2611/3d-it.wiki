@@ -1,6 +1,6 @@
 **Dịch lại từ [OpenCV API Reference](https://docs.opencv.org/3.0-beta/modules/refman.html)**
 ## 2.2. Camera Calibration và 3D Reconstruction
-Camera Calibration (camera resectioning), là công việc ước tính các thông số(parameters) của thấu kính(lense), cảm biến ảnh(image sensor) của máy ảnh (camera). Bạn có thể sử dụng các thông số này để cân chỉnh lại hiện tượng biến dạng, đo kích thước một vật ngoài thế giới thực, tìm ra vị trí của camera khi chụp một bức hình. Những công việc đó cũng được sử dụng trong các ứng dụng như thị giác máy tính để phát hiện và đo đối tượng, trong robotics, hệ thống điều hướng, xây dựng ảnh 3D.
+Camera Calibration (camera resectioning), là công việc ước tính các thông số(parameters) của thấu kính(lense), cảm biến ảnh(image sensor) của máy ảnh (camera). Bạn có thể sử dụng các thông số này để cân chỉnh lại hiện tượng biến dạng, đo kích thước một vật ngoài thế giới thực, tìm ra vị trí của camera khi chụp một bức hình. Những công việc đó cũng được sử dụng trong các ứng dụng như thị giác máy tính để phát hiện và đo đối tượng, trong robotics, hệ thống điều hướng, xây dựng ảnh 3D.<br>
 Một số ví dụ về thứ Camera Calibration có thể làm:  
 <p align="center">
 <img src="https://www.mathworks.com/help/vision/ug/calibration_applications.png">  
