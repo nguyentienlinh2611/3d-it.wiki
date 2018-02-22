@@ -13,9 +13,14 @@ Pinhole, Dịch ra nghĩa là lỗ kim. Mô hình gồm một hộp đen kín, �
 </p>
 <b>Tham khảo:</b>
 <a href="https://www.mathworks.com/help/vision/ug/camera-calibration.html">https://www.mathworks.com/help/vision/ug/camera-calibration.html</a><br>
-Các thông số ảnh được biểu diễn bởi ma trận 3×4 được gọi là ma trận camera. Ma trận camera này ánh xạ cảnh thế giới thực 3D vào mặt phẳng ảnh. Thuật toán calibration tính ra ma trận camera sử dụng các thông số nội và thông số ngoại. Thông số ngoại của camera đại diện cho vị trí của camera trong thế giới 3D. Thông số nội của camera đại diện cho tâm quang và tiêu cự của camera.<br>
-<img src="https://docs.opencv.org/3.0-beta/_images/math/363c6d531e851a1eb934e7d6f875d593e2dc6f37.png"/><br>hay<br>
-<img src="https://docs.opencv.org/3.0-beta/_images/math/803e522ec37bc5bc609c0ef08373a350a819fc15.png"/><br>
+Các thông số ảnh được biểu diễn bởi ma trận 3×4 được gọi là ma trận camera. Ma trận camera này ánh xạ cảnh thế giới thực 3D vào mặt phẳng ảnh. Thuật toán calibration tính ra ma trận camera sử dụng các thông số nội và thông số ngoại. Thông số ngoại của camera đại diện cho vị trí của camera trong thế giới 3D. Thông số nội của camera đại diện cho tâm quang và tiêu cự của camera.
+<p align="center">
+<img src="https://docs.opencv.org/3.0-beta/_images/math/363c6d531e851a1eb934e7d6f875d593e2dc6f37.png"/>
+</p>
+hay
+<p align="center">
+<img src="https://docs.opencv.org/3.0-beta/_images/math/803e522ec37bc5bc609c0ef08373a350a819fc15.png"/>
+</p>
 Trong đó:  
 <li> (X,Y,Z) là tọa độ của điểm ảnh trong không gian ba chiều
 <li> (u,v) là tọa độ của điểm ảnh hai chiều
