@@ -22,3 +22,6 @@ cv2.imshow("Over the Clouds", image)
 cv2.imshow("Over the Clouds - gray", gray_image)
 ```
 Nếu chạy code trên ra ảnh gốc (ở lệnh trước) và ảnh đen trắng (ở lệnh sau) thì bạn đã cài đặt thành công OpenCV Python trên máy.
+## 1.3. Cài đặt MeshLab
+Meshlab dùng để hiển thị file .PLY
+Tải và cài đặt MeshLab về máy tại [đây](http://github.com/cnr-isti-vclab/meshlab/releases/download/v2016.12/MeshLab2016.12.exe)
