@@ -45,3 +45,48 @@ Các function dưới đây sử dụng mô hình trên để thực hiện nh�
 <li>Tính các thông số ngoại với thông số nội, một vài điểm 3D và các phép chiếu của chúng được cho trước.
 <li>Ước lượng các thông số nội và ngoại của máy ảnh từ nhiều khung cảnh của vật.
 <li>Ước lượng vị trí tương đối và định hướng của stereo camera “heads” và tính toán sự chuyển đổi chỉnh lưu làm cho trục quang của máy ảnh song song.<br>
+
+### calibrateCamera
+Tìm các thông số nội và ngoại của máy ảnh từ nhiều khung cảnh của một vật hiệu chuẩn.
+**Python**: `cv2.calibrateCamera(objectPoints, imagePoints, imageSize, cameraMatrix, distCoeffs[, rvecs[, tvecs[, flags[, criteria]]]]) → retval, cameraMatrix, distCoeffs, rvecs, tvecs`  
+**Parameters**:	
+- **objectPoints**  
+Là vector của các điểm hiệu chuẩn mẫu trong không gian hiệu chuẩn mẫu. Vector ngoài có số phần tử bằng với số cảnh mẫu. Nếu cùng một vật hiệu chuẩn mẫu được chụp ở nhiều cảnh và nó là toàn cảnh, tất cả các vector sẽ giống nhau. Nếu mỗi vật mẫu khác nhau trong từng cảnh mẫu, các vector sẽ khác nhau.
+- **imagePoints**  
+Là vector của phép chiếu của điểm hiệu chuẩn mẫu. imagePoints.size() và objectPoints.size() và imagePoints[i].size() phải bằng objectPoints[i].size() với mỗi i.
+- **imageSize**  
+Kích thước của ảnh dùng để khởi tạo ma trận thông số nội.
+- **cameraMatrix** (Output)  
+Ma trận camera A. Nếu CV_CALIB_USE_INTRINSIC_GUESS và/hoặc CV_CALIB_FIX_ASPECT_RATIO được khai báo, một số hoặc tất cả fx, fy, cx, cy phải được khởi tạo trước khi gọi hàm.
+- **distCoeffs** (Output)  
+Vector hệ số biến dạng có thể có 4,5,8 hoặc 12 phần tử.
+- **rvecs** (Output)  
+Vector xoay được ước tính cho mỗi cảnh mẫu. Tức là, mỗi vector quay k-th cùng với vector dịch k-th tương ứng sẽ đưa mô hình hiệu chuẩn từ không gian 2D tới không gian 3D, tức là một vị trí thực của mẫu hiệu chuẩn trong khung nhìn k-th (k = 0 .. M -1).
+- **tvecs** (Output)  
+Vector dịch được ước tính cho mỗi cảnh mẫu.
+- **flag**
+Có thể đặt bằng 0 hoặc các giá trị dưới đây:  
+  - **CV_CALIB_USE_INTRINSIC_GUESS**  
+cameraMatrix chứa các giá trị ban đầu hợp lệ của fx, fy, cx, cy được tối ưu hóa hơn nữa. Nếu không, (cx, cy) ban đầu được đặt thành trung tâm hình ảnh (imageSize được sử dụng), và khoảng cách lấy nét được tính theo cách ít nhất là bình phương. Lưu ý, nếu biết các thông số nội, không cần phải sử dụng hàm này chỉ để ước lượng các tham số ngoại. Thay vào đó sử dụng resolvePnP().  
+  - **CV_CALIB_FIX_PRINCIPAL_POINT**  
+Điểm chính không thay đổi the global optimization. Nó nằm ở trung tâm hoặc ở một vị trí khác được khai báo khi CV_CALIB_USE_INTRINSIC_GUESS được đặt.  
+  - **CV_CALIB_FIX_ASPECT_RATIO**  
+Tỷ lệ fx / fy giữ nguyên như trong cameraMatrix. Khi CV_CALIB_USE_INTRINSIC_GUESS không được đặt, các giá trị đầu vào thực tế của fx và fy sẽ bị bỏ qua, chỉ có tỷ số của chúng được tính toán và sử dụng.  
+  - **CV_CALIB_ZERO_TANGENT_DIST**  
+Hệ số biến dạng tiếp xúc (p1,p2) được đặt bằng 0 và giữ nguyên.  
+  - **CV_CALIB_FIX_K1,...,CV_CALIB_FIX_K6**  
+Hệ số biến dạng xoay không thay đổi trong the optimization. Nếu CV_CALIB_USE_INTRINSIC_GUESS được đặt, hệ số từ ma trận distCoeffs được sử dụng, nếu không, nó được đặt bằng 0.  
+  - **CV_CALIB_RATIONAL_MODEL**  
+Các hệ số k4, k5, và k6 được bật. Để cung cấp khả năng tương thích ngược, flag bổ sung này phải được chỉ định rõ ràng để làm cho calibration function sử dụng mô hình hợp lý và trả lại 8 hệ số. Nếu flag không được đặt, calibration function trả về chỉ có 5 hệ số biến dạng.  
+  - **CALIB_THIN_PRISM_MODEL**  
+Các hệ số s1, s2, s3 và s4 được bật. Để cung cấp tính tương thích ngược, flag bổ sung này phải được chỉ định rõ ràng để làm cho calibration function sử dụng mô hình lăng kính mỏng và trả lại 12 hệ số. Nếu flag không được đặt, calibration function trả về chỉ có 5 hệ số biến dạng.  
+- **criteria**  
+Điều kiện dừng cho thuật toán tối ưu hóa lặp.  
+Function này ước tính các tham số nội của camera và các tham số ngoại cho mỗi cảnh. Dựa vào thuật toán [Zhang2000] và [BouguetMCT]. Tọa độ 3D của đối tượng và hệ số phép chiếu của chúng trong mỗi cảnh phải được khai báo. Điều này có thể làm được bằng cách sử dụng một vật như là một hình khối được biết trước và các đặc điểm dễ phát hiện. Vật như thế được gọi là một calibration rig hoặc calibration pattern, và OpenCV hỗ trợ bàn cờ như là một calibration rig (xem findChessboardCorners() ). Hiện tại, khởi tạo các tham số nội (khi CV_CALIB_USE_INTRINSIC_GUESS không được đặt) chỉ được triển khai cho các calibration rig phẳng (trong đó Z-tọa độ của các điểm đối tượng phải là tất cả các số không). 3D calibration rig cũng có thể được sử dụng miễn là cameraMatrix ban đầu được cung cấp.  
+ 
+Thuật toán thực hiện các bước sau:  
+  1. Tính các thông số nội (tùy chọn chỉ có khả dụng cho các calibration rig phẳng) hoặc đọc chúng từ các tham số đầu vào. Đặt các hệ số biến dạng bằng 0, trừ khi một số CV_CALIB_FIX_K? được xác định.
+  2. Ước tính vị trí ban đầu của máy ảnh nếu có các thông số nội. Điều này được thực hiện bằng cách sử dụng solutionPnP ().
+  3. Chạy thuật toán global optimization Levenberg-Marquardt để giảm thiểu lỗi dựng hình, nghĩa là tổng số khoảng cách bình phương giữa điểm quan sát được điểm imagePoints và điểm dựng  các đối tượng(sử dụng các ước tính hiện tại đối với các thông số của máy ảnh và các đối tượng đặt ra). Xem projectPoints () để biết chi tiết.  
+Nếu không, Hàm trả về lỗi final re-projection error.  
+Lưu ý: Nếu sử dụng lưới không vuông (= non-NxN) và findChessboardCorners () để hiệu chuẩn, và calibrateCamera trả về các giá trị xấu (hệ số biến dạng zero, sai số tâm ảnh lớn (w / 2-0.5, h / 2-0.5) , và những khác biệt lớn giữa fx và fy(tỷ lệ 10: 1 hoặc nhiều hơn)), thì có thể bạn đã sử dụng patternSize = cvSize (rows, cols) thay vì sử dụng patternSize = cvSize (cols, rows) trong findChessboardCorners ().  
