@@ -200,6 +200,7 @@ Tìm các trung tâm trong lưới tròn.
   - **CALIB_CB_SYMMETRIC_GRID** sử dụng mô hình đối xứng của vòng tròn
   - **CALIB_CB_ASYMMETRIC_GRID** sử dụng mô hình vòng tròn không đối xứng.
   - **CALIB_CB_CLUSTERING** sử dụng một thuật toán đặc biệt để phát hiện lưới. Nó là mạnh mẽ hơn để miêu tả biến dạng nhưng nhạy cảm hơn với nền lộn xộn.
-- **blobDetector** (Input) – tính năng phát hiện đốm như quầng đen trên nền ánh sáng.  
+- **blobDetector** (Input) – tính năng phát hiện đốm như quầng đen trên nền sáng.  
+
 Function xác định hình ảnh đầu vào có chứa một mạng lưới các vòng tròn. Nếu có, function này sẽ định vị trung tâm vòng tròn. Hàm trả về một giá trị khác không nếu tất cả các trung tâm đã được tìm thấy và chúng đã được đặt theo một thứ tự nhất định (từng hàng, từ trái sang phải trong mỗi hàng). Nếu không, nếu chức năng không tìm thấy tất cả các góc hoặc sắp xếp lại chúng, nó sẽ trả về 0.  
 **Lưu ý**: Function yêu cầu không gian trắng  xung quanh bảng(như một đường viền rộng vuông, càng rộng càng tốt) để làm cho việc phát hiện dễ dàng hơn trong các môi trường khác nhau.  
