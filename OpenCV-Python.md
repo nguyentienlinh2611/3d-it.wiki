@@ -25,7 +25,7 @@ Trong đó:
 <li> (X,Y,Z) là tọa độ của điểm ảnh trong không gian ba chiều
 <li> (u,v) là tọa độ của điểm ảnh hai chiều
 <li> A là ma trận thông số nội của camera
-<li> (cx,cy) là tâm ảnh, thường là điểm chính giữa ảnh
+<li> (cx,cy) là điểm chính, thường là tâm ảnh
 <li> fx,fy là độ dài tiêu cự biểu diễn ở đơn vị pixel
 Ma trận các thông số nội tại không phụ thuộc vào cảnh chụp. Vì vậy, một khi ước tính, nó có thể được sử dụng lại miễn là độ dài tiêu cự được cố định (trong trường hợp ống kính zoom). Ma trận joint rotation-translation được gọi là ma trận của các tham số bên ngoài. Nó được sử dụng để mô tả chuyển động của camera xung quanh một cảnh tĩnh, hoặc ngược lại, chuyển động không thay đổi hình dáng của một đối tượng ở phía trước của một máy ảnh tĩnh. Tức là, [R|t] dịch tọa độ của một điểm (X,Y,Z) đến một hệ tọa độ, cố định đối với máy ảnh. Với z≠0:
 <p align="center">
