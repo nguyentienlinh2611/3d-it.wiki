@@ -105,15 +105,15 @@ Giả sử có các điểm trong tọa độ thực là <img src="https://githu
   <b>H</b> là ma trận 3x4, có thể được viết dưới dạng các vector theo hàng như sau
 với <b>h1, h2, h3</b> là các vector 1x4  
 <p align="center">  
-  <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/35.PNG">
-  Như vậy: <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/36.PNG">
-  <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/37.PNG">
-  <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/38.PNG">
-  Suy ra: <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/39.PNG">
-  <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/40.PNG">
+  <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/35.PNG">  <br>
+  Như vậy: <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/36.PNG">  <br>
+  <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/37.PNG">  <br>
+  <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/38.PNG">  <br>
+  Suy ra: <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/39.PNG">  <br>
+  <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/40.PNG">  <br>
   Do đó, hệ phương trình:  
-  <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/41.PNG">
-  Đặt <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/42.PNG">
+  <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/41.PNG">  <br>
+  Đặt <img src="https://github.com/nguyentienlinh2611/3d-it/raw/master/42.PNG">  <br>
 </p>  
 Hệ phương trình trở thành dạng Pm = 0 (hệ đồng nhất tuyến tính). Hệ này có
 thể giải nhờ sử dụng phương pháp SVD (Singular Value Decomposition).  
